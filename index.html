@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | is-png様 WordPressサイト ブラッシュアップ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F3A;
+    --navy-deep:#081527;
+    --blue-mid:#3E5C85;
+    --gold:#C9A66B;
+    --bg-light:#F3F5F8;
+    --text-dark:#1F2937;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    color:var(--text-dark);
+    background:var(--bg-light);
+    line-height:1.85;
+    font-weight:400;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    color:var(--navy);
+    letter-spacing:0.02em;
+  }
+  .en{
+    font-family:'Poppins',sans-serif;
+  }
+  a{text-decoration:none;}
+  .container{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ===== Header mark ===== */
+  .brandmark{
+    position:fixed;
+    top:24px;
+    left:24px;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brandmark .dot{
+    width:12px;height:12px;border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 0 3px rgba(201,166,107,0.25);
+  }
+  .brandmark span{
+    font-family:'Poppins',sans-serif;
+    color:var(--white);
+    font-weight:600;
+    letter-spacing:0.12em;
+    font-size:14px;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 64px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 64px),
+      linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 55%, var(--blue-mid) 100%);
+    color:var(--white);
+    display:flex;
+    align-items:center;
+    padding:120px 0 80px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:48px;
+    align-items:center;
+  }
+  .hero-tag{
+    display:inline-block;
+    font-family:'Poppins',sans-serif;
+    font-size:12px;
+    letter-spacing:0.22em;
+    color:var(--gold);
+    border:1px solid rgba(201,166,107,0.5);
+    padding:6px 14px;
+    border-radius:30px;
+    margin-bottom:28px;
+  }
+  .hero h1{
+    color:var(--white);
+    font-size:clamp(2.1rem, 4.2vw, 3.1rem);
+    font-weight:900;
+    line-height:1.5;
+    margin-bottom:24px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--gold);
+  }
+  .hero p.lead{
+    color:rgba(255,255,255,0.78);
+    font-size:1rem;
+    max-width:460px;
+    margin-bottom:36px;
+  }
+  .hero-meta{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  .hero-meta div{
+    font-size:0.8rem;
+    color:rgba(255,255,255,0.6);
+  }
+  .hero-meta strong{
+    display:block;
+    font-family:'Poppins',sans-serif;
+    font-size:1.15rem;
+    color:var(--white);
+    font-weight:500;
+    margin-top:4px;
+  }
+
+  /* evolution visual */
+  .evolution{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    padding:20px;
+  }
+  .ev-group{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+  .ev-before div{
+    width:42px;height:42px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+  }
+  .ev-before div:nth-child(1){transform:rotate(-8deg) translateY(4px);}
+  .ev-before div:nth-child(2){transform:rotate(6deg);}
+  .ev-before div:nth-child(3){transform:rotate(10deg) translateY(-6px); opacity:0.6;}
+  .ev-before div:nth-child(4){transform:rotate(-4deg); opacity:0.75;}
+  .ev-arrow{
+    font-family:'Poppins',sans-serif;
+    color:var(--gold);
+    font-size:1.4rem;
+  }
+  .ev-after div{
+    width:42px;height:42px;
+    background:linear-gradient(145deg, rgba(201,166,107,0.25), rgba(201,166,107,0.05));
+    border:1px solid var(--gold);
+  }
+
+  section{
+    padding:100px 0;
+  }
+  .section-tag{
+    font-family:'Poppins',sans-serif;
+    font-size:12px;
+    letter-spacing:0.2em;
+    color:var(--blue-mid);
+    margin-bottom:14px;
+    display:block;
+  }
+  .section-head{
+    max-width:680px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(1.5rem, 3vw, 2.1rem);
+    font-weight:700;
+    margin-bottom:18px;
+  }
+  .section-head p{
+    color:#4B5563;
+    font-size:0.97rem;
+  }
+
+  /* ===== 理解セクション ===== */
+  .understand{
+    background:var(--white);
+    position:relative;
+  }
+  .understand::before{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width:6px; height:100%;
+    background:linear-gradient(var(--navy), var(--gold));
+  }
+  .quote-block{
+    background:var(--bg-light);
+    border-left:3px solid var(--gold);
+    padding:28px 32px;
+    margin-bottom:40px;
+    font-size:1.02rem;
+    color:var(--navy);
+    font-weight:500;
+  }
+  .u-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .u-card{
+    padding:28px 24px;
+    background:var(--bg-light);
+    border-radius:4px;
+    border-top:3px solid var(--navy);
+  }
+  .u-card .num{
+    font-family:'Poppins',sans-serif;
+    color:var(--gold);
+    font-size:0.75rem;
+    letter-spacing:0.15em;
+    margin-bottom:10px;
+    display:block;
+  }
+  .u-card h3{
+    font-size:1.02rem;
+    margin-bottom:10px;
+  }
+  .u-card p{
+    font-size:0.88rem;
+    color:#4B5563;
+  }
+
+  /* ===== 価値セクション ===== */
+  .value{
+    background:linear-gradient(180deg, var(--bg-light) 0%, #EAEEF3 100%);
+  }
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:24px;
+  }
+  .v-card{
+    background:var(--white);
+    padding:32px 26px;
+    border-radius:6px;
+    box-shadow:0 10px 28px rgba(11,31,58,0.06);
+    position:relative;
+    overflow:hidden;
+    transition:transform .3s ease;
+  }
+  .v-card:hover{ transform:translateY(-6px); }
+  .v-card::after{
+    content:"";
+    position:absolute;
+    top:-40px; right:-40px;
+    width:100px;height:100px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(201,166,107,0.18), transparent 70%);
+  }
+  .v-icon{
+    width:46px; height:46px;
+    border-radius:50%;
+    background:var(--navy);
+    margin-bottom:20px;
+    position:relative;
+  }
+  .v-icon::before{
+    content:"";
+    position:absolute;
+    inset:12px;
+    background:var(--gold);
+    border-radius:2px;
+  }
+  .v-card h3{
+    font-size:1.05rem;
+    margin-bottom:12px;
+  }
+  .v-card p{
+    font-size:0.87rem;
+    color:#4B5563;
+  }
+
+  /* ===== 進め方 ===== */
+  .flow{
+    background:var(--navy);
+    color:var(--white);
+  }
+  .flow .section-head p{ color:rgba(255,255,255,0.7); }
+  .flow .section-tag{ color:var(--gold); }
+  .flow-list{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:0;
+    position:relative;
+  }
+  .flow-list::before{
+    content:"";
+    position:absolute;
+    top:28px;
+    left:8%;
+    right:8%;
+    height:1px;
+    background:rgba(255,255,255,0.18);
+  }
+  .f-step{
+    position:relative;
+    padding:0 14px;
+    text-align:left;
+  }
+  .f-step .fnum{
+    font-family:'Poppins',sans-serif;
+    font-size:1.5rem;
+    font-weight:500;
+    color:var(--gold);
+    background:var(--navy);
+    display:inline-block;
+    margin-bottom:22px;
+    position:relative;
+    z-index:2;
+  }
+  .f-step h4{
+    color:var(--white);
+    font-size:0.95rem;
+    margin-bottom:10px;
+  }
+  .f-step p{
+    font-size:0.8rem;
+    color:rgba(255,255,255,0.65);
+  }
+  .schedule-note{
+    margin-top:56px;
+    padding:22px 26px;
+    border:1px solid rgba(201,166,107,0.4);
+    border-radius:4px;
+    font-size:0.85rem;
+    color:rgba(255,255,255,0.85);
+    display:flex;
+    gap:16px;
+    align-items:center;
+  }
+  .schedule-note .dot2{
+    min-width:10px;height:10px;border-radius:50%;
+    background:var(--gold);
+  }
+
+  /* ===== closing ===== */
+  .closing{
+    text-align:center;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(201,166,107,0.12), transparent 55%),
+      linear-gradient(180deg, var(--bg-light), var(--white));
+  }
+  .closing h2{
+    font-size:clamp(1.6rem,3.5vw,2.3rem);
+    margin-bottom:20px;
+  }
+  .closing p{
+    color:#4B5563;
+    max-width:520px;
+    margin:0 auto 40px;
+    font-size:0.95rem;
+  }
+  .cta-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:var(--navy);
+    color:var(--white);
+    padding:18px 42px;
+    border-radius:40px;
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    box-shadow:0 14px 30px rgba(11,31,58,0.25);
+    transition:all .3s ease;
+  }
+  .cta-btn:hover{
+    background:var(--blue-mid);
+    transform:translateY(-3px);
+  }
+  .cta-btn .arrow{
+    font-family:'Poppins',sans-serif;
+    color:var(--gold);
+  }
+  footer{
+    text-align:center;
+    padding:32px 0;
+    font-size:0.78rem;
+    color:#9AA3AF;
+    background:var(--white);
+  }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .evolution{ margin-top:30px; }
+    .u-grid{ grid-template-columns:1fr; }
+    .flow-list{ grid-template-columns:1fr; gap:36px; }
+    .flow-list::before{ display:none; }
+    section{ padding:72px 0; }
+    .hero{ padding-top:100px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="brandmark">
+    <div class="dot"></div>
+    <span>KAIROS</span>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag en">PROPOSAL FOR IS-PNG</span>
+        <h1>整えるのは見た目ではなく、<br>御社が積み上げてきた<em>信頼</em>です。</h1>
+        <p class="lead">
+          既存のコーポレートサイトを、法人のお取引先に「安心して任せられる」と感じていただける佇まいへ。
+          Kairosより、WordPressサイト ブラッシュアップのご提案をお送りいたします。
+        </p>
+        <div class="hero-meta">
+          <div>対応範囲<strong>TOP + 下層 5〜6P</strong></div>
+          <div>想定予算<strong class="en">¥50,000–100,000</strong></div>
+          <div>納期目安<strong>2月 ご納品</strong></div>
+        </div>
+      </div>
+      <div class="evolution">
+        <div class="ev-group ev-before">
+          <div></div><div></div><div></div><div></div>
+        </div>
+        <div class="ev-arrow en">→</div>
+        <div class="ev-group ev-after">
+          <div></div><div></div><div></div><div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 理解セクション ===== -->
+  <section class="understand">
+    <div class="container">
+      <span class="section-tag en">UNDERSTANDING</span>
+      <div class="section-head">
+        <h2>今回のご依頼、このように理解しています。</h2>
+        <p>すでに形になっているサイトだからこそ、ゼロからの作り直しではなく「磨き直し」が必要なのだと受け止めています。</p>
+      </div>
+
+      <div class="quote-block">
+        「法人向け」「シンプル・スタイリッシュ・安心感」というご要望は、
+        装飾を足すことではなく、不要なものを削ぎ落とし、情報の見せ方を整理することで実現できるものだと考えています。
+      </div>
+
+      <div class="u-grid">
+        <div class="u-card">
+          <span class="num en">01 / TARGET</span>
+          <h3>法人の意思決定者に届く設計</h3>
+          <p>担当者だけでなく決裁者が見ても安心できる、信頼性を軸にした情報構成とトーンを設計します。</p>
+        </div>
+        <div class="u-card">
+          <span class="num en">02 / BASE</span>
+          <h3>既存サイトを尊重した再構築</h3>
+          <p>現状のサイト構造・素材・文章を活かしながら、デザイン／コーディングの両面でブラッシュアップします。</p>
+        </div>
+        <div class="u-card">
+          <span class="num en">03 / AFTER CARE</span>
+          <h3>公開後、ご自身で更新できる体制</h3>
+          <p>納品して終わりではなく、お客様自身で編集・運用できるようマニュアルを整備してお渡しします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 価値セクション ===== -->
+  <section class="value">
+    <div class="container">
+      <span class="section-tag en">WHAT WE PROVIDE</span>
+      <div class="section-head">
+        <h2>Kairosがご提供できること</h2>
+        <p>デザインとコーディングを一気通貫で担当し、法人サイトにふさわしい完成度と運用のしやすさを両立します。</p>
+      </div>
+      <div class="value-grid">
+        <div class="v-card">
+          <div class="v-icon"></div>
+          <h3>安心感を軸にしたデザイン</h3>
+          <p>シンプル・スタイリッシュをキーワードに、過度な装飾を避け、信頼感のあるレイアウトとトンマナを設計します。</p>
+        </div>
+        <div class="v-card">
+          <div class="v-icon"></div>
+          <h3>レスポンシブコーディング</h3>
+          <p>PC・タブレット・スマートフォン、すべてのデバイスで崩れない、品質の高いコーディングを行います。</p>
+        </div>
+        <div class="v-card">
+          <div class="v-icon"></div>
+          <h3>素材・テーマの選定相談</h3>
+          <p>既存の画像・文章を活かしつつ、不足分はご相談しながら決定。テーマ選定も含めて一緒に検討します。</p>
+        </div>
+        <div class="v-card">
+          <div class="v-icon"></div>
+          <h3>わかりやすい運用マニュアル</h3>
+          <p>WordPress操作に不慣れな方でも更新できるよう、画面キャプチャ付きの手順書を作成してお渡しします。</p>
+        </div>
+        <div class="v-card">
+          <div class="v-icon"></div>
+          <h3>予算内でのスコープ設計</h3>
+          <p>ご提示の予算感を踏まえ、TOP＋下層5〜6ページの範囲で最大限の価値を出すご提案をいたします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 進め方 ===== -->
+  <section class="flow">
+    <div class="container">
+      <span class="section-tag en">PROCESS</span>
+      <div class="section-head">
+        <h2>進め方・スケジュールイメージ</h2>
+        <p>2月のご納品を見据え、以下のステップで無理のない進行を行います。</p>
+      </div>
+
+      <div class="flow-list">
+        <div class="f-step">
+          <div class="fnum en">01</div>
+          <h4>ヒアリング</h4>
+          <p>現状サイトの課題、素材・テーマの方向性をすり合わせます。</p>
+        </div>
+        <div class="f-step">
+          <div class="fnum en">02</div>
+          <h4>構成・デザイン</h4>
+          <p>情報設計とデザインカンプを作成し、ご確認いただきます。</p>
+        </div>
+        <div class="f-step">
+          <div class="fnum en">03</div>
+          <h4>コーディング</h4>
+          <p>レスポンシブ対応でWordPressへ実装していきます。</p>
+        </div>
+        <div class="f-step">
+          <div class="fnum en">04</div>
+          <h4>マニュアル作成</h4>
+          <p>ご自身で更新できるよう、操作手順書を整備します。</p>
+        </div>
+        <div class="f-step">
+          <div class="fnum en">05</div>
+          <h4>公開・納品</h4>
+          <p>最終確認の上、公開。軽微な調整にも対応します。</p>
+        </div>
+      </div>
+
+      <div class="schedule-note">
+        <div class="dot2"></div>
+        <div>2月のご納品希望に合わせて、着手後およそ3〜4週間でのご納品を想定しています。まずはご要望の詳細を伺いながら、無理のないスケジュールを一緒に組み立てます。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== クロージング ===== -->
+  <section class="closing">
+    <div class="container">
+      <span class="section-tag en" style="color:var(--gold);">NEXT STEP</span>
+      <h2>まずは、現状のサイトを拝見させてください。</h2>
+      <p>
+        ご提供いただける素材や既存サイトの構成を確認させていただいた上で、
+        より具体的なデザイン方針とお見積りをご提案いたします。
+      </p>
+      <a href="#" class="cta-btn">ご相談・お見積りのご依頼 <span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <footer>
+    Kairos — Web制作・システム開発チーム ｜ 本ページは is-png 様への個別のご提案資料です。
+  </footer>
+
+</body>
+</html>
